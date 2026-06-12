@@ -1,12 +1,14 @@
 #![no_std]
 #![no_main]
 
-use crate::console::print;
-use crate::sbi::shutdown;
+use log::info;
 
 mod console;
 mod lang_items;
+mod logging;
 mod sbi;
+
+use crate::sbi::shutdown;
 
 core::arch::global_asm!(include_str!("entry.asm"));
 
@@ -22,7 +24,8 @@ fn clear_bss() {
 #[unsafe(no_mangle)]
 pub fn rust_main() -> ! {
     clear_bss();
-    println!("Hello World!");
+    logging::init();
+    info!("Hello World!");
     shutdown();
 }
 
