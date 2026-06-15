@@ -7,6 +7,7 @@ mod console;
 mod lang_items;
 mod logging;
 mod sbi;
+mod syscall;
 
 use crate::sbi::shutdown;
 

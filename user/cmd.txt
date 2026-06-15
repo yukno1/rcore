@@ -1,0 +1,2 @@
+cd target/riscv64gc-unknown-none-elf/release/
+qemu-riscv64 ./hello_world
