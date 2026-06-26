@@ -1,3 +1,4 @@
+#[inline(always)]
 pub fn sbi_call(which: usize, fid: usize, arg0: usize, arg1: usize) -> usize {
     let mut ret;
     unsafe {
@@ -10,6 +11,13 @@ pub fn sbi_call(which: usize, fid: usize, arg0: usize, arg1: usize) -> usize {
         );
     }
     ret
+}
+
+const SBI_CONSOLE_PUTCHAR: usize = 1;
+
+/// use sbi call to putchar in console (qemu uart handler)
+pub fn console_putchar(c: usize) {
+    sbi_call(SBI_CONSOLE_PUTCHAR, 0, c, 0);
 }
 
 const SBI_SRST: usize = 0x53525354;

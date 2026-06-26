@@ -1,17 +1,21 @@
 #![no_std]
 #![no_main]
 
-use log::info;
-
+use log::*;
+#[macro_use]
 mod console;
-mod lang_items;
-mod logging;
-mod sbi;
-mod syscall;
+pub mod batch;
+pub mod lang_items;
+pub mod logging;
+pub mod sbi;
+pub mod sync;
+pub mod syscall;
+pub mod trap;
 
 use crate::sbi::shutdown;
 
 core::arch::global_asm!(include_str!("entry.asm"));
+core::arch::global_asm!(include_str!("link_app.S"));
 
 fn clear_bss() {
     unsafe extern "C" {
